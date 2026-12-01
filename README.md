@@ -58,6 +58,6 @@ D. run all available tests
 |Day |Puzzle    | Average time | Comment                                                                 |
 |----|----------|--------------|-------------------------------------------------------------------------|
 |Day1|Puzzle1   |  0.082 ms    | Easy                                                                    |
-|Day1|Puzzle2   |  0.079 ms    | Even                                                                    |
+|Day1|Puzzle2   |  0.079 ms    | Even easier                                                             |
 
 
