@@ -9,12 +9,9 @@ pub fn solver(file_path: &str, _tx: Option<Sender<Message>>) -> Result<String> {
     let input = fs::read_to_string(file_path)?;
     let mut ids: BTreeMap<usize, usize> = BTreeMap::new();
     for i in input.lines() {
-        let i = i.trim();
-        if i.is_empty() {
-            continue;
+        if let Ok(id) = i.parse::<usize>() {
+            ids.entry(id).and_modify(|x| *x += 1).or_insert(1);
         }
-        let id: usize = i.parse().unwrap();
-        ids.entry(id).and_modify(|x| *x += 1).or_insert(1);
     }
     let mut ids_v: Vec<(&usize, &usize)> = ids.iter().collect();
     ids_v.sort_by_key(|x| x.1);
