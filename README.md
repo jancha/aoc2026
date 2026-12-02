@@ -61,5 +61,7 @@ Testing on regular M5 MacBook Pro.
 |----|----------|--------------|-------------------------------------------------------------------------|
 |Day1|Puzzle1   |  0.082 ms    | Easy                                                                    |
 |Day1|Puzzle2   |  0.072 ms    | Even easier                                                             |
+|Day2|Puzzle1   |  0.050 ms    | Understanding the task took the most time                               |
+|Day2|Puzzle2   |  0.070 ms    | Nice twist.                                                             |
 
 

@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "aoc2026_day1_puzzle2"
+name = "aoc2026_day2_puzzle2"
 version = "0.1.0"
 dependencies = [
  "aoc",
