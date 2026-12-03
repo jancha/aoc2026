@@ -21,26 +21,16 @@ pub fn solver(file_path: &str, _tx: Option<Sender<Message>>) -> Result<String> {
             field[y][x] = c;
         }
     }
-
     let mut squares = 0;
     for y in 0..field_dim - 1 {
         for x in 0..field_dim - 1 {
             let c = field[y][x];
             if c == '#' {
-                let d = field_dim - x.max(y);
-                for p in 1..d {
-                    if field[y + p][x] == '#'
-                        && field[y][x + p] == '#'
-                        && field[y + p][x + p] == '#'
-                    {
-                        squares += 1;
-                    }
-                }
                 let x_max = field_dim - x;
                 let y_max = field_dim - y;
                 for p in 1..x_max {
                     // end of horizontal space
-                    for offset in 1..y_max {
+                    for offset in 0..y_max {
                         // try all lenghts
                         let x1 = (x + p) as isize;
                         let y1 = (y + offset) as isize;
