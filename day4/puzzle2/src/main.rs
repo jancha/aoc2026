@@ -1,4 +1,4 @@
-//use aoc::AOCError; use for error
+use aoc::AOCError;
 use aoc::Message;
 use aoc::Result;
 use std::fs;
@@ -6,15 +6,13 @@ use std::sync::mpsc::Sender;
 
 pub fn solver(file_path: &str, _tx: Option<Sender<Message>>) -> Result<String> {
     let line = fs::read_to_string(file_path)?.replace("\n", "");
-    let mut instructions = 0;
     let line: Vec<char> = line.chars().collect();
     for i in 1..=line.len() {
         if fit(i, &line) {
-            instructions += i;
-            break;
+            return Ok(format!("{i}"));
         }
     }
-    Ok(format!("{instructions}"))
+    Err(Box::new(AOCError::String("Solution not found".to_string())))
 }
 
 fn fit(len: usize, line: &[char]) -> bool {
