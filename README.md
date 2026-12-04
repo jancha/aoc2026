@@ -63,6 +63,7 @@ Testing on regular M5 MacBook Pro.
 |Day1|Puzzle2   |  0.072 ms    | Even easier                                                             |
 |Day2|Puzzle1   |  0.050 ms    | Understanding the task took the most time                               |
 |Day2|Puzzle2   |  0.070 ms    | Nice twist.                                                             |
-|Day3|Puzzle1   |  0.21 ms     | Pretty simple.                        			                 |
-|Day3|Puzzle2   |  5.21 ms     | Tried to solve it in a too "correct way". no cos required thiss time    |
-
+|Day3|Puzzle1   |  0.210 ms    | Pretty simple.                        			                         |
+|Day3|Puzzle2   |  5.210 ms    | Tried to solve it in a too "correct way". no cos required thiss time    |
+|Day4|Puzzle1   |  0.242 ms    | Obvious, but need a smart algo to work efficiently. 	                 |
+|Day4|Puzzle2   |  0.912 ms    | No catch.                                                               |
