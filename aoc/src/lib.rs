@@ -3,8 +3,10 @@ use std::fs;
 
 #[derive(Clone, Debug)]
 pub struct Message {
-    pub text: String,
+    pub text: Option<String>,
     pub color: u32,
+    pub x: Option<usize>,
+    pub y: Option<usize>,
 }
 
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
