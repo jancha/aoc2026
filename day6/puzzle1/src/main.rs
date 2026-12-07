@@ -59,7 +59,6 @@ pub fn solver(file_path: &str, _tx: Option<Sender<Message>>) -> Result<String> {
         }
     }
 
-    let mut min_cost = None;
     let mut max_cost = None;
 
     let mut diagonal_corner = 0;
@@ -69,16 +68,14 @@ pub fn solver(file_path: &str, _tx: Option<Sender<Message>>) -> Result<String> {
         let search_input = GraphSearchInput::new(&nodes, corners[0].name, corners[i].name);
         let search_output = bfs(search_input).unwrap();
         if let Some(cost) = search_output.cost {
-            if min_cost.is_none() {
-                min_cost = Some(cost);
+            if let Some(max_cost) = &mut max_cost {
+                if cost > *max_cost {
+                    diagonal_corner = i;
+                    *max_cost = cost;
+                }
+            } else {
                 max_cost = Some(cost);
                 diagonal_corner = i;
-            } else {
-                min_cost = Some(min_cost.unwrap().min(cost));
-                if cost > max_cost.unwrap() {
-                    diagonal_corner = i;
-                    max_cost = Some(cost);
-                }
             }
         }
         paths.insert(i, search_output);

@@ -98,7 +98,6 @@ pub fn solver(file_path: &str, _tx: Option<Sender<Message>>) -> Result<String> {
 
     let mut diagonal_corner = 0;
 
-    let mut paths: BTreeMap<usize, GraphSearchOutput<usize>> = BTreeMap::new();
     for i in 1..4 {
         let search_input = GraphSearchInput::new(&nodes, corners[0].name, corners[i].name);
         let search_output = bfs(search_input).unwrap();
@@ -115,7 +114,6 @@ pub fn solver(file_path: &str, _tx: Option<Sender<Message>>) -> Result<String> {
                 }
             }
         }
-        paths.insert(i, search_output);
     }
 
     // select adjacent coner
@@ -160,7 +158,7 @@ pub fn solver(file_path: &str, _tx: Option<Sender<Message>>) -> Result<String> {
         Transform::XY(Sign::Plus, Sign::Plus),
         Transform::YX(Sign::Minus, Sign::Plus),
         Transform::XY(Sign::Minus, Sign::Minus),
-        Transform::YX(Sign::Minus, Sign::Plus),
+        Transform::YX(Sign::Plus, Sign::Minus),
         Transform::XY(Sign::Minus, Sign::Plus),
         Transform::YX(Sign::Plus, Sign::Plus),
         Transform::XY(Sign::Plus, Sign::Minus),

@@ -79,7 +79,7 @@ pub fn solver(file_path: &str, _tx: Option<Sender<Message>>) -> Result<String> {
         }
     }
 
-    let subset = find_subset(&instructions, "HF");
+    let subset = find_subset(&instructions, "X");
 
     // build constraint matrix first\
 
@@ -87,7 +87,7 @@ pub fn solver(file_path: &str, _tx: Option<Sender<Message>>) -> Result<String> {
 
     // use gaugasian elimination
 
-    if let Some(result) = gaugasian_elimanation(
+    if let Some(result) = gaugasian_elimination(
         &mut matrix,
         variables.iter().position(|x| x == "X").unwrap(),
     ) {
@@ -99,7 +99,7 @@ pub fn solver(file_path: &str, _tx: Option<Sender<Message>>) -> Result<String> {
     }
 }
 
-fn gaugasian_elimanation(matrix: &mut [Vec<f64>], var: usize) -> Option<(isize, isize)> {
+fn gaugasian_elimination(matrix: &mut [Vec<f64>], var: usize) -> Option<(isize, isize)> {
     const EPS: f64 = 1e-9; // floating point rounding error
 
     let rows = matrix.len();
