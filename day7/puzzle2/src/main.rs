@@ -1,8 +1,6 @@
 use aoc::AOCError;
-//use aoc::AOCError; use for error
 use aoc::Message;
 use aoc::Result;
-use std::collections::BTreeMap;
 use std::collections::BinaryHeap;
 use std::collections::HashMap;
 use std::collections::HashSet;
@@ -81,7 +79,7 @@ pub fn solver(file_path: &str, _tx: Option<Sender<Message>>) -> Result<String> {
 
     let subset = find_subset(&instructions, "X");
 
-    // build constraint matrix first\
+    // build constraint matrix first
 
     let (mut matrix, variables) = build_matrix(subset);
 
