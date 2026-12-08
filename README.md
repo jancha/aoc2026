@@ -73,7 +73,8 @@ Testing on regular M5 MacBook Pro.
 |Day6|Puzzle1   | 15.686 ms    | BFS + path backtracking				                                 |
 |Day6|Puzzle2   | 24.303 ms    | BFS + multivariable equation solution + rotations                       |
 |Day7|Puzzle1   |  0.236 ms    | Dependency graph and traversal         				                 |
-|Day7|Puzzle2   |  3.484 ms    | Linear algebra. Using Gausian-Jorgaaan elimination.                     |
-
+|Day7|Puzzle2   |  3.484 ms    | Linear algebra. Using Gausian-Jorgan elimination.                       |
+|Day8|Puzzle1   |  0.034 ms    | One of the easiest so far        				                         |
+|Day8|Puzzle2   |  70.40 ms    | Finding patterns. Probably could be more optimal                        |
 
 
